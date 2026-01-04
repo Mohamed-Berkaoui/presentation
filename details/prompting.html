@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Writing Effective Prompts</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #09090b; --bg-card: #18181b; --bg-accent: #27272a; --text-primary: #fafafa; --text-secondary: #a1a1aa; --accent: #6366f1; --success: #22c55e; --warning: #f59e0b; --danger: #ef4444; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; }
+        .nav-header { position: sticky; top: 0; background: rgba(9, 9, 11, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.75rem 1.5rem; z-index: 100; display: flex; align-items: center; gap: 1rem; overflow-x: auto; }
+        .nav-header a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: 0.5rem; white-space: nowrap; transition: all 0.2s; }
+        .nav-header a:hover { color: var(--text-primary); background: var(--bg-accent); }
+        .nav-header a.active { color: white; background: var(--accent); }
+        .nav-header a.home { background: var(--bg-accent); color: var(--text-primary); }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.75rem; color: var(--text-primary); }
+        h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+        p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+        ul, ol { margin: 0.75rem 0 1rem 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+        strong { color: var(--text-primary); }
+        .box { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0.5rem; font-size: 0.9rem; }
+        .box.success { border-left-color: var(--success); }
+        .box.warning { border-left-color: var(--warning); }
+        .box.danger { border-left-color: var(--danger); }
+        .code { background: var(--bg-primary); border: 1px solid rgba(255,255,255,0.06); padding: 1rem; border-radius: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--success); overflow-x: auto; margin: 1rem 0; white-space: pre-wrap; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 2rem 0; }
+        .page-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .page-nav a { display: flex; flex-direction: column; padding: 1rem; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.5rem; text-decoration: none; transition: all 0.2s; flex: 1; }
+        .page-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .page-nav a .label { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
+        .page-nav a .title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+        .page-nav a.next { text-align: right; }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="../index.html" class="home">← Slides</a>
+        <a href="intro.html">Intro</a>
+        <a href="idea-to-product.html">Ideas</a>
+        <a href="prompting.html" class="active">Prompting</a>
+        <a href="pages.html">Pages</a>
+        <a href="users.html">Users</a>
+        <a href="features.html">Features</a>
+        <a href="iteration.html">Iteration</a>
+        <a href="tools.html">Tools</a>
+        <a href="tech-requirements.html">Tech</a>
+        <a href="launch.html">Launch</a>
+    </nav>
+    
+    <div class="container">
+        <h1>✍️ Writing Effective Prompts</h1>
+        <p class="subtitle">The core skill of Vibe Coding—master this, build anything</p>
+        
+        <div class="divider"></div>
+        
+        <h2>What is a Prompt?</h2>
+        <p>A prompt is a set of instructions you give AI to generate code, content, or features. Think of prompts as blueprints for your software.</p>
+        
+        <div class="box warning">
+            <strong>Important:</strong> Prompts are instructions, not questions.<br><br>
+            ❌ "Can you make a login page?"<br>
+            ✅ "Create a login page with email and password fields."
+        </div>
+        
+        <h2>The 4-Part Prompt Structure</h2>
+        
+        <h3>1. Context</h3>
+        <p>What are you building? What's the background?</p>
+        <div class="code">"I'm building a book recommendation platform..."</div>
+        
+        <h3>2. Goal</h3>
+        <p>What do you want to create or achieve?</p>
+        <div class="code">"...create a user profile page..."</div>
+        
+        <h3>3. Constraints</h3>
+        <p>Any specific requirements or limitations?</p>
+        <div class="code">"...must show username, reading preferences, and activity. Mobile-friendly."</div>
+        
+        <h3>4. Expected Output</h3>
+        <p>What should the result look like?</p>
+        <div class="code">"...clean layout with sections for info, preferences grid, activity timeline."</div>
+        
+        <h2>Bad vs Good Prompts</h2>
+        
+        <div class="box danger">
+            <strong>❌ Bad Prompt:</strong> "Make a homepage."<br><br>
+            No context, no details, completely vague output.
+        </div>
+        
+        <div class="box success">
+            <strong>✅ Good Prompt:</strong> "Create a homepage for a book recommendation app. Include a hero section with headline 'Discover Your Next Favorite Book', a tagline about personalized recommendations, and a 'Get Started' button. Use a modern, clean design with reading-themed colors (warm tones, cream backgrounds)."<br><br>
+            Specific elements, design guidance, clear context.
+        </div>
+        
+        <h2>Prompt Templates</h2>
+        
+        <h3>For Pages:</h3>
+        <div class="code">Create a [page type] for [project context].
+
+Include:
+- [Element 1 with description]
+- [Element 2 with description]
+- [Element 3 with description]
+
+Design: [style, colors, mood]
+Responsive: [yes/no, priorities]</div>
+        
+        <h3>For Features:</h3>
+        <div class="code">Add a [feature name] to [location/page].
+
+When [trigger/action]:
+1. [First behavior]
+2. [Second behavior]
+3. [Result/feedback to user]
+
+Handle errors by: [error behavior]</div>
+        
+        <h3>For Updates:</h3>
+        <div class="code">On the [page/component], change:
+- [Current state] → [New state]
+- [Current behavior] → [New behavior]
+
+Keep everything else the same.</div>
+        
+        <h2>Common Prompt Mistakes</h2>
+        
+        <div class="box warning">
+            <strong>Too Vague:</strong> "Make it look better"<br>
+            <strong>Better:</strong> "Increase font size to 16px, add more spacing between sections, use a blue accent color"
+        </div>
+        
+        <div class="box warning">
+            <strong>Too Complex:</strong> Trying to build everything in one prompt<br>
+            <strong>Better:</strong> Break into smaller, focused prompts. Build incrementally.
+        </div>
+        
+        <div class="box warning">
+            <strong>Missing Context:</strong> Assuming AI knows your project<br>
+            <strong>Better:</strong> Always include relevant context, especially for new features
+        </div>
+        
+        <h2>Pro Tips</h2>
+        <ul>
+            <li><strong>Be specific about UI:</strong> "large blue button" vs just "button"</li>
+            <li><strong>Describe user flow:</strong> "when user clicks X, show Y, then navigate to Z"</li>
+            <li><strong>Include edge cases:</strong> "if empty, show 'No results found'"</li>
+            <li><strong>Reference existing work:</strong> "similar to the header on the homepage"</li>
+            <li><strong>Iterate small:</strong> One change per prompt for predictable results</li>
+        </ul>
+        
+        <div class="page-nav">
+            <a href="idea-to-product.html">
+                <span class="label">← Previous</span>
+                <span class="title">Ideas to Products</span>
+            </a>
+            <a href="pages.html" class="next">
+                <span class="label">Next →</span>
+                <span class="title">Defining Pages</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

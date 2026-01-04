@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 From Idea to Launch with Vibe Coding - Workshop #1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-gradient"></div>
+    <div class="bg-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+    
+    <!-- Top Navigation Bar -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <span class="brand-icon">🚀</span>
+            <span class="brand-text">Vibe Coding</span>
+        </div>
+        <div class="nav-sections" id="navSections">
+            <button class="nav-section-btn active" data-slide="0">Start</button>
+            <button class="nav-section-btn" data-slide="3">Vibe Coding</button>
+            <button class="nav-section-btn" data-slide="6">Ideas</button>
+            <button class="nav-section-btn" data-slide="8">Prompting</button>
+            <button class="nav-section-btn" data-slide="12">Pages</button>
+            <button class="nav-section-btn" data-slide="14">Users</button>
+            <button class="nav-section-btn" data-slide="16">Features</button>
+            <button class="nav-section-btn" data-slide="19">Full Prompt</button>
+            <button class="nav-section-btn" data-slide="21">Iteration</button>
+            <button class="nav-section-btn" data-slide="23">Tools</button>
+            <button class="nav-section-btn" data-slide="27">Launch</button>
+        </div>
+        <div class="nav-counter">
+            <span id="currentSlide">1</span>
+            <span class="counter-sep">/</span>
+            <span id="totalSlides">30</span>
+        </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+    </div>
+
+    <!-- Main Presentation Container -->
+    <div class="presentation-container">
+        <div id="slideContainer" class="slide-wrapper"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <div class="bottom-nav">
+        <button id="prevBtn" class="nav-btn nav-btn-prev" aria-label="Previous slide">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M15 18l-6-6 6-6"/>
+            </svg>
+            <span>Prev</span>
+        </button>
+        
+        <div class="nav-dots" id="navDots"></div>
+        
+        <button id="nextBtn" class="nav-btn nav-btn-next" aria-label="Next slide">
+            <span>Next</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <path d="M9 18l6-6-6-6"/>
+            </svg>
+        </button>
+    </div>
+
+    <!-- Keyboard Hint -->
+    <div class="keyboard-hint">
+        Press <kbd>←</kbd> <kbd>→</kbd> or <kbd>Space</kbd>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/slides.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/progress.js"></script>
+</body>
+</html>

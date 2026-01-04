@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Vibe Coding</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-primary: #09090b;
+            --bg-card: #18181b;
+            --bg-accent: #27272a;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --accent: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+        }
+        
+        /* Navigation Header */
+        .nav-header {
+            position: sticky;
+            top: 0;
+            background: rgba(9, 9, 11, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 0.75rem 1.5rem;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            overflow-x: auto;
+        }
+        
+        .nav-header a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 500;
+            padding: 0.4rem 0.75rem;
+            border-radius: 0.5rem;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        
+        .nav-header a:hover {
+            color: var(--text-primary);
+            background: var(--bg-accent);
+        }
+        
+        .nav-header a.active {
+            color: white;
+            background: var(--accent);
+        }
+        
+        .nav-header a.home {
+            background: var(--bg-accent);
+            color: var(--text-primary);
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+        
+        h1 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        h2 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin: 2rem 0 0.75rem;
+            color: var(--text-primary);
+        }
+        
+        h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin: 1.5rem 0 0.5rem;
+            color: var(--accent);
+        }
+        
+        p {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+        
+        ul, ol {
+            margin: 0.75rem 0 1rem 1.5rem;
+            color: var(--text-secondary);
+        }
+        
+        li {
+            margin-bottom: 0.4rem;
+            font-size: 0.92rem;
+        }
+        
+        strong {
+            color: var(--text-primary);
+        }
+        
+        /* Boxes */
+        .box {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-left: 3px solid var(--accent);
+            padding: 1rem 1.25rem;
+            margin: 1rem 0;
+            border-radius: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .box.success { border-left-color: var(--success); }
+        .box.warning { border-left-color: var(--warning); }
+        
+        .code {
+            background: var(--bg-primary);
+            border: 1px solid rgba(255,255,255,0.06);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.82rem;
+            color: var(--success);
+            overflow-x: auto;
+            margin: 1rem 0;
+            white-space: pre-wrap;
+        }
+        
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            margin: 2rem 0;
+        }
+        
+        /* Page Navigation */
+        .page-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        
+        .page-nav a {
+            display: flex;
+            flex-direction: column;
+            padding: 1rem;
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 0.5rem;
+            text-decoration: none;
+            transition: all 0.2s;
+            flex: 1;
+        }
+        
+        .page-nav a:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+        }
+        
+        .page-nav a .label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.25rem;
+        }
+        
+        .page-nav a .title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .page-nav a.next { text-align: right; }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="../index.html" class="home">← Slides</a>
+        <a href="intro.html" class="active">Intro</a>
+        <a href="idea-to-product.html">Ideas</a>
+        <a href="prompting.html">Prompting</a>
+        <a href="pages.html">Pages</a>
+        <a href="users.html">Users</a>
+        <a href="features.html">Features</a>
+        <a href="iteration.html">Iteration</a>
+        <a href="tools.html">Tools</a>
+        <a href="tech-requirements.html">Tech</a>
+        <a href="launch.html">Launch</a>
+    </nav>
+    
+    <div class="container">
+        <h1>📚 Introduction to Vibe Coding</h1>
+        <p class="subtitle">Understanding the fundamentals of building with prompts</p>
+        
+        <div class="divider"></div>
+        
+        <h2>What is Vibe Coding?</h2>
+        <p><strong>Vibe Coding</strong> is building software by describing what you want in plain language—AI generates the code for you.</p>
+        
+        <div class="box success">
+            <strong>Key Insight:</strong> You become a product designer and director. You define WHAT needs to happen, AI handles HOW to make it happen technically.
+        </div>
+        
+        <h2>How It Works</h2>
+        <ol>
+            <li><strong>Prompt Interpretation:</strong> AI understands your requirements and context</li>
+            <li><strong>Code Generation:</strong> AI produces functional, working code</li>
+            <li><strong>Integration:</strong> Generated code works within project structures</li>
+            <li><strong>Iteration:</strong> Refine through additional prompts, not manual edits</li>
+        </ol>
+        
+        <h2>Real-World Analogy</h2>
+        <p>Building a house traditionally: Learn architecture, study materials, build each wall yourself.</p>
+        <p>With Vibe Coding: Describe the house you want, the AI construction team builds it. Say "move the kitchen here" and it's instantly updated.</p>
+        
+        <h2>Traditional vs Vibe Coding</h2>
+        
+        <h3>Traditional Approach:</h3>
+        <div class="code">// Write every line manually
+function addToCart(productId) {
+    const cart = getCart();
+    const product = findProduct(productId);
+    if (!cart.includes(product)) {
+        cart.push(product);
+        saveCart(cart);
+        updateUI();
+    }
+}
+// ...hundreds more lines</div>
+        
+        <h3>Vibe Coding Approach:</h3>
+        <div class="code">Prompt: "Create an 'Add to Cart' feature. When clicked, 
+add product to cart, show success message, update cart icon."
+
+→ AI generates complete working code</div>
+        
+        <h2>What You Can Build</h2>
+        <ul>
+            <li><strong>Web Applications:</strong> Full-featured sites with accounts & databases</li>
+            <li><strong>Mobile Apps:</strong> Responsive applications for phones/tablets</li>
+            <li><strong>Prototypes:</strong> Quick versions to test ideas with users</li>
+            <li><strong>Internal Tools:</strong> Custom business solutions</li>
+        </ul>
+        
+        <h2>Who Should Learn Vibe Coding?</h2>
+        <div class="box success">
+            <ul>
+                <li><strong>Entrepreneurs:</strong> Validate ideas without hiring developers</li>
+                <li><strong>Designers:</strong> Turn designs into functional prototypes</li>
+                <li><strong>Students:</strong> Build portfolio projects while learning</li>
+                <li><strong>Product Managers:</strong> Create working prototypes</li>
+                <li><strong>Beginners:</strong> Start building immediately</li>
+            </ul>
+        </div>
+        
+        <h2>Common Misconceptions</h2>
+        <div class="box warning">
+            <strong>Myth:</strong> "No skills required"<br>
+            <strong>Reality:</strong> You need product thinking, clear communication, and problem-solving. Technical skills are replaced by prompt engineering skills.
+        </div>
+        
+        <div class="box warning">
+            <strong>Myth:</strong> "AI writes perfect code every time"<br>
+            <strong>Reality:</strong> You'll iterate and refine. Better prompts = better results.
+        </div>
+        
+        <div class="page-nav">
+            <a href="../index.html">
+                <span class="label">← Back to</span>
+                <span class="title">Presentation</span>
+            </a>
+            <a href="idea-to-product.html" class="next">
+                <span class="label">Next →</span>
+                <span class="title">Ideas to Products</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

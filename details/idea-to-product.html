@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Idea to Product</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #09090b;
+            --bg-card: #18181b;
+            --bg-accent: #27272a;
+            --text-primary: #fafafa;
+            --text-secondary: #a1a1aa;
+            --accent: #6366f1;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; }
+        .nav-header { position: sticky; top: 0; background: rgba(9, 9, 11, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.75rem 1.5rem; z-index: 100; display: flex; align-items: center; gap: 1rem; overflow-x: auto; }
+        .nav-header a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: 0.5rem; white-space: nowrap; transition: all 0.2s; }
+        .nav-header a:hover { color: var(--text-primary); background: var(--bg-accent); }
+        .nav-header a.active { color: white; background: var(--accent); }
+        .nav-header a.home { background: var(--bg-accent); color: var(--text-primary); }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.75rem; color: var(--text-primary); }
+        h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+        p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+        ul, ol { margin: 0.75rem 0 1rem 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+        strong { color: var(--text-primary); }
+        .box { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0.5rem; font-size: 0.9rem; }
+        .box.success { border-left-color: var(--success); }
+        .box.warning { border-left-color: var(--warning); }
+        .code { background: var(--bg-primary); border: 1px solid rgba(255,255,255,0.06); padding: 1rem; border-radius: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--success); overflow-x: auto; margin: 1rem 0; white-space: pre-wrap; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 2rem 0; }
+        .page-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .page-nav a { display: flex; flex-direction: column; padding: 1rem; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.5rem; text-decoration: none; transition: all 0.2s; flex: 1; }
+        .page-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .page-nav a .label { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
+        .page-nav a .title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+        .page-nav a.next { text-align: right; }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="../index.html" class="home">← Slides</a>
+        <a href="intro.html">Intro</a>
+        <a href="idea-to-product.html" class="active">Ideas</a>
+        <a href="prompting.html">Prompting</a>
+        <a href="pages.html">Pages</a>
+        <a href="users.html">Users</a>
+        <a href="features.html">Features</a>
+        <a href="iteration.html">Iteration</a>
+        <a href="tools.html">Tools</a>
+        <a href="tech-requirements.html">Tech</a>
+        <a href="launch.html">Launch</a>
+    </nav>
+    
+    <div class="container">
+        <h1>💡 From Idea to Product</h1>
+        <p class="subtitle">Transform raw ideas into structured product thinking</p>
+        
+        <div class="divider"></div>
+        
+        <h2>Every Product Starts with an Idea</h2>
+        <p>But ideas alone aren't enough—you need to break them down into actionable parts before writing prompts.</p>
+        
+        <div class="code">"I want to build an app where people can share book recommendations."</div>
+        
+        <h2>The Breakdown Process</h2>
+        
+        <h3>Step 1: Define the Problem</h3>
+        <div class="box warning">
+            <strong>Bad:</strong> "People don't read enough books."
+        </div>
+        <div class="box success">
+            <strong>Good:</strong> "Book lovers struggle to discover quality books that match their interests because generic algorithms don't understand personal taste."
+        </div>
+        
+        <h3>Step 2: Identify Your User</h3>
+        <ul>
+            <li><strong>Who:</strong> Book enthusiasts aged 25-45</li>
+            <li><strong>Behavior:</strong> Read 12+ books per year</li>
+            <li><strong>Pain Point:</strong> Waste time on disappointing books</li>
+            <li><strong>Goal:</strong> Find their next favorite read quickly</li>
+        </ul>
+        
+        <h3>Step 3: Define the Goal</h3>
+        <div class="box">
+            "Create a platform where book lovers can discover personalized recommendations from people with similar taste, not algorithms."
+        </div>
+        
+        <h3>Step 4: Define Success Metrics</h3>
+        <ul>
+            <li>Users rate 5+ books to build their profile</li>
+            <li>Users discover 3 new books they love monthly</li>
+            <li>Users return weekly to check recommendations</li>
+        </ul>
+        
+        <h2>The Product Canvas</h2>
+        <p>Before any prompt, fill in this mental canvas:</p>
+        
+        <div class="code">PROBLEM: What specific pain point are we solving?
+USER: Who exactly will use this?
+GOAL: What does success look like?
+CORE FEATURES: What must exist for this to work?
+NICE-TO-HAVES: What can wait for v2?</div>
+        
+        <h2>Example: Task Manager App</h2>
+        
+        <div class="box">
+            <strong>Problem:</strong> Freelancers lose track of tasks across multiple projects<br><br>
+            <strong>User:</strong> Solo freelancers managing 3-5 clients<br><br>
+            <strong>Goal:</strong> Never miss a deadline, see all tasks in one place<br><br>
+            <strong>Core:</strong> Add tasks, set due dates, organize by project, mark complete<br><br>
+            <strong>Later:</strong> Time tracking, client access, invoicing
+        </div>
+        
+        <h2>From Product Thinking to Prompts</h2>
+        <p>Once you have clarity on your product canvas, prompts become natural:</p>
+        
+        <div class="code">Prompt: "Create a task manager for freelancers. 
+Users should be able to:
+- Add tasks with title, description, and due date
+- Organize tasks by project/client
+- Mark tasks complete
+- See overdue tasks highlighted in red
+- Filter by project or status
+
+Use a clean, professional design suitable for 
+productivity work."</div>
+        
+        <div class="box success">
+            <strong>Notice:</strong> Every part of this prompt came from our product thinking. No guessing—just translating decisions into instructions.
+        </div>
+        
+        <div class="page-nav">
+            <a href="intro.html">
+                <span class="label">← Previous</span>
+                <span class="title">Introduction</span>
+            </a>
+            <a href="prompting.html" class="next">
+                <span class="label">Next →</span>
+                <span class="title">Writing Prompts</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

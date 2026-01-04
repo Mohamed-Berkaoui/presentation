@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Requirements</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #09090b; --bg-card: #18181b; --bg-accent: #27272a; --text-primary: #fafafa; --text-secondary: #a1a1aa; --accent: #6366f1; --success: #22c55e; --warning: #f59e0b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; }
+        .nav-header { position: sticky; top: 0; background: rgba(9, 9, 11, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.75rem 1.5rem; z-index: 100; display: flex; align-items: center; gap: 1rem; overflow-x: auto; }
+        .nav-header a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: 0.5rem; white-space: nowrap; transition: all 0.2s; }
+        .nav-header a:hover { color: var(--text-primary); background: var(--bg-accent); }
+        .nav-header a.active { color: white; background: var(--accent); }
+        .nav-header a.home { background: var(--bg-accent); color: var(--text-primary); }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.75rem; color: var(--text-primary); }
+        h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+        p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+        ul, ol { margin: 0.75rem 0 1rem 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+        strong { color: var(--text-primary); }
+        .box { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0.5rem; font-size: 0.9rem; }
+        .box.success { border-left-color: var(--success); }
+        .box.warning { border-left-color: var(--warning); }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 2rem 0; }
+        .page-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .page-nav a { display: flex; flex-direction: column; padding: 1rem; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.5rem; text-decoration: none; transition: all 0.2s; flex: 1; }
+        .page-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .page-nav a .label { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
+        .page-nav a .title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+        .page-nav a.next { text-align: right; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: 0.85rem; }
+        th, td { padding: 0.65rem; text-align: left; border: 1px solid rgba(255,255,255,0.06); }
+        th { background: var(--bg-card); color: var(--text-primary); font-weight: 600; }
+        td { color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="../index.html" class="home">← Slides</a>
+        <a href="intro.html">Intro</a>
+        <a href="idea-to-product.html">Ideas</a>
+        <a href="prompting.html">Prompting</a>
+        <a href="pages.html">Pages</a>
+        <a href="users.html">Users</a>
+        <a href="features.html">Features</a>
+        <a href="iteration.html">Iteration</a>
+        <a href="tools.html">Tools</a>
+        <a href="tech-requirements.html" class="active">Tech</a>
+        <a href="launch.html">Launch</a>
+    </nav>
+    
+    <div class="container">
+        <h1>💻 Technical Requirements</h1>
+        <p class="subtitle">What you actually need to know</p>
+        
+        <div class="divider"></div>
+        
+        <h2>Skills by Level</h2>
+        
+        <h3>✅ Essential (Start Today)</h3>
+        <div class="box success">
+            <ul>
+                <li><strong>Basic web understanding:</strong> Pages, buttons, forms, links</li>
+                <li><strong>Clear communication:</strong> Describe what you want precisely</li>
+                <li><strong>Step-by-step thinking:</strong> Break problems into parts</li>
+                <li><strong>Problem-solving mindset:</strong> Debug issues logically</li>
+            </ul>
+        </div>
+        
+        <h3>🎯 Helpful (Learn Over Time)</h3>
+        <div class="box">
+            <ul>
+                <li><strong>HTML/CSS basics:</strong> Understand structure and styling</li>
+                <li><strong>Common UI patterns:</strong> Navigation, forms, cards, modals</li>
+                <li><strong>Basic design principles:</strong> Layout, spacing, hierarchy</li>
+                <li><strong>Browser dev tools:</strong> Inspect and debug elements</li>
+            </ul>
+        </div>
+        
+        <h3>🚀 Advanced (For Complex Projects)</h3>
+        <div class="box">
+            <ul>
+                <li><strong>JavaScript basics:</strong> Logic, events, functions</li>
+                <li><strong>Database concepts:</strong> Tables, relationships, queries</li>
+                <li><strong>API understanding:</strong> Requests, responses, authentication</li>
+                <li><strong>Version control:</strong> Git basics for code management</li>
+            </ul>
+        </div>
+        
+        <h2>Learning Path</h2>
+        
+        <table>
+            <tr>
+                <th>Week</th>
+                <th>Focus</th>
+                <th>Activities</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Fundamentals</td>
+                <td>Build 2-3 simple single-page projects</td>
+            </tr>
+            <tr>
+                <td>2-3</td>
+                <td>Multi-page Apps</td>
+                <td>Add navigation, user auth, basic data</td>
+            </tr>
+            <tr>
+                <td>4-5</td>
+                <td>Features</td>
+                <td>Complex interactions, databases</td>
+            </tr>
+            <tr>
+                <td>6+</td>
+                <td>Polish</td>
+                <td>Performance, edge cases, deployment</td>
+            </tr>
+        </table>
+        
+        <h2>Tool Requirements</h2>
+        
+        <table>
+            <tr>
+                <th>Tool</th>
+                <th>Technical Skill Needed</th>
+            </tr>
+            <tr>
+                <td>Lovable, Bolt.new</td>
+                <td>None - fully guided</td>
+            </tr>
+            <tr>
+                <td>ChatGPT + Copy/Paste</td>
+                <td>Minimal - understand file structure</td>
+            </tr>
+            <tr>
+                <td>Replit</td>
+                <td>Basic - run commands, understand errors</td>
+            </tr>
+            <tr>
+                <td>Cursor, Copilot</td>
+                <td>Intermediate - existing coding knowledge</td>
+            </tr>
+        </table>
+        
+        <h2>Time Investment</h2>
+        
+        <div class="box success">
+            <strong>First Working App:</strong> 1-2 hours<br>
+            <strong>Basic Proficiency:</strong> 1-2 weeks of daily practice<br>
+            <strong>Comfortable Builder:</strong> 1-2 months<br>
+            <strong>Advanced Projects:</strong> 3-6 months
+        </div>
+        
+        <h2>What You DON'T Need</h2>
+        <ul>
+            <li>❌ Computer science degree</li>
+            <li>❌ Years of coding experience</li>
+            <li>❌ Knowledge of frameworks</li>
+            <li>❌ Understanding of algorithms</li>
+            <li>❌ Setup of complex dev environments</li>
+        </ul>
+        
+        <div class="box success">
+            <strong>Bottom Line:</strong> If you can write clear instructions and think logically about problems, you can start building today.
+        </div>
+        
+        <div class="page-nav">
+            <a href="tools.html">
+                <span class="label">← Previous</span>
+                <span class="title">Vibe Coding Tools</span>
+            </a>
+            <a href="launch.html" class="next">
+                <span class="label">Next →</span>
+                <span class="title">Preparing for Launch</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

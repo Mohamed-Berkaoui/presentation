@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Defining Features</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #09090b; --bg-card: #18181b; --bg-accent: #27272a; --text-primary: #fafafa; --text-secondary: #a1a1aa; --accent: #6366f1; --success: #22c55e; --warning: #f59e0b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; }
+        .nav-header { position: sticky; top: 0; background: rgba(9, 9, 11, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.75rem 1.5rem; z-index: 100; display: flex; align-items: center; gap: 1rem; overflow-x: auto; }
+        .nav-header a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: 0.5rem; white-space: nowrap; transition: all 0.2s; }
+        .nav-header a:hover { color: var(--text-primary); background: var(--bg-accent); }
+        .nav-header a.active { color: white; background: var(--accent); }
+        .nav-header a.home { background: var(--bg-accent); color: var(--text-primary); }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.75rem; color: var(--text-primary); }
+        h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+        p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+        ul, ol { margin: 0.75rem 0 1rem 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+        strong { color: var(--text-primary); }
+        .box { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0.5rem; font-size: 0.9rem; }
+        .box.success { border-left-color: var(--success); }
+        .box.warning { border-left-color: var(--warning); }
+        .code { background: var(--bg-primary); border: 1px solid rgba(255,255,255,0.06); padding: 1rem; border-radius: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--success); overflow-x: auto; margin: 1rem 0; white-space: pre-wrap; }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 2rem 0; }
+        .page-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .page-nav a { display: flex; flex-direction: column; padding: 1rem; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.5rem; text-decoration: none; transition: all 0.2s; flex: 1; }
+        .page-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .page-nav a .label { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
+        .page-nav a .title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+        .page-nav a.next { text-align: right; }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="../index.html" class="home">← Slides</a>
+        <a href="intro.html">Intro</a>
+        <a href="idea-to-product.html">Ideas</a>
+        <a href="prompting.html">Prompting</a>
+        <a href="pages.html">Pages</a>
+        <a href="users.html">Users</a>
+        <a href="features.html" class="active">Features</a>
+        <a href="iteration.html">Iteration</a>
+        <a href="tools.html">Tools</a>
+        <a href="tech-requirements.html">Tech</a>
+        <a href="launch.html">Launch</a>
+    </nav>
+    
+    <div class="container">
+        <h1>⚙️ Defining Features</h1>
+        <p class="subtitle">Break complex functionality into clear, promptable steps</p>
+        
+        <div class="divider"></div>
+        
+        <h2>What is a Feature?</h2>
+        <p>A feature is a specific functionality users can perform in your app. Each feature should be a complete user action with a clear outcome.</p>
+        
+        <h3>Examples of Features:</h3>
+        <ul>
+            <li>User can create an account</li>
+            <li>User can search for books by title</li>
+            <li>User can add a book to their reading list</li>
+            <li>User can rate a book 1-5 stars</li>
+            <li>User can see personalized recommendations</li>
+        </ul>
+        
+        <h2>Feature Breakdown Framework</h2>
+        <p>For every feature, define:</p>
+        
+        <div class="code">TRIGGER: What starts this feature?
+INPUTS: What data is needed?
+LOGIC: What happens step by step?
+OUTPUTS: What's the result?
+EDGE CASES: What could go wrong?</div>
+        
+        <h2>Example: "Add to Reading List"</h2>
+        
+        <div class="code">TRIGGER: User clicks "Add to List" button
+
+INPUTS:
+- Selected book (ID, title)
+- User's reading list
+
+LOGIC:
+1. Check if book already in list
+2. If not in list → add book
+3. If in list → skip, show message
+
+OUTPUTS:
+- Book appears in user's list
+- Success message: "Added to your list!"
+- Button changes to "Added ✓"
+- Button becomes disabled
+
+EDGE CASES:
+- Already in list → "This book is already saved"
+- Not logged in → Prompt to sign in
+- Network error → "Failed to add. Try again."</div>
+        
+        <h2>Writing Feature Prompts</h2>
+        
+        <div class="box success">
+            <strong>Complete Feature Prompt:</strong><br><br>
+            "Create an 'Add to Reading List' button on the book detail page. When clicked:<br>
+            1. Check if book is already in user's list<br>
+            2. If not, add it and show 'Book added!' message<br>
+            3. Change button text to 'Added ✓' and disable it<br>
+            4. If already saved, show 'Already in your list' message<br><br>
+            Handle loading state with a spinner while processing."
+        </div>
+        
+        <h2>Feature Complexity Levels</h2>
+        
+        <h3>Simple Features (1 prompt)</h3>
+        <ul>
+            <li>Toggle dark/light mode</li>
+            <li>Copy text to clipboard</li>
+            <li>Show/hide element</li>
+        </ul>
+        
+        <h3>Medium Features (2-3 prompts)</h3>
+        <ul>
+            <li>Add/remove from favorites</li>
+            <li>Filter list by category</li>
+            <li>Form with validation</li>
+        </ul>
+        
+        <h3>Complex Features (Multiple prompts)</h3>
+        <ul>
+            <li>User authentication flow</li>
+            <li>Real-time search with suggestions</li>
+            <li>File upload with preview</li>
+        </ul>
+        
+        <div class="box warning">
+            <strong>Pro Tip:</strong> Break complex features into smaller parts. Build the basic version first, then add polish in iterations.
+        </div>
+        
+        <h2>Feature Prioritization</h2>
+        <p>For MVP, categorize features:</p>
+        
+        <div class="code">MUST HAVE (V1):
+- Core functionality that defines your app
+- Without these, the app has no value
+
+SHOULD HAVE (V1.1):
+- Important but not critical
+- Improves experience significantly
+
+NICE TO HAVE (V2+):
+- Polish and convenience
+- Can live without initially</div>
+        
+        <div class="page-nav">
+            <a href="users.html">
+                <span class="label">← Previous</span>
+                <span class="title">Users & Roles</span>
+            </a>
+            <a href="iteration.html" class="next">
+                <span class="label">Next →</span>
+                <span class="title">Iteration</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>

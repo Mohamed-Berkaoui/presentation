@@ -1,0 +1,200 @@
+/* ==============================================
+   SLIDE ANIMATIONS
+   ============================================== */
+
+/* Slide Entrance Animation */
+.slide {
+    transform: translateY(20px);
+}
+
+.slide.active {
+    animation: slideIn 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Staggered Content Animation */
+.slide.active h2 {
+    animation: fadeUp 0.5s ease 0.1s both;
+}
+
+.slide.active p {
+    animation: fadeUp 0.5s ease 0.2s both;
+}
+
+.slide.active ul,
+.slide.active ol {
+    animation: fadeUp 0.5s ease 0.25s both;
+}
+
+.slide.active .feature-grid {
+    animation: fadeUp 0.5s ease 0.3s both;
+}
+
+.slide.active .highlight-box {
+    animation: fadeUp 0.4s ease 0.3s both;
+}
+
+.slide.active .details-link {
+    animation: fadeUp 0.4s ease 0.35s both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Title Slide Special Animation */
+.slide.title-slide.active h1 {
+    animation: scaleIn 0.6s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
+}
+
+.slide.title-slide.active .subtitle {
+    animation: fadeUp 0.5s ease 0.3s both;
+}
+
+.slide.title-slide.active .meta {
+    animation: fadeUp 0.5s ease 0.5s both;
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Section Intro Animation */
+.slide.section-intro.active .section-number {
+    animation: slideFromLeft 0.5s ease 0.1s both;
+}
+
+.slide.section-intro.active h2 {
+    animation: slideFromLeft 0.5s ease 0.2s both;
+}
+
+.slide.section-intro.active p {
+    animation: slideFromLeft 0.5s ease 0.3s both;
+}
+
+@keyframes slideFromLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* Feature Card Stagger */
+.slide.active .feature-card {
+    opacity: 0;
+    animation: cardPop 0.4s ease forwards;
+}
+
+.slide.active .feature-card:nth-child(1) { animation-delay: 0.35s; }
+.slide.active .feature-card:nth-child(2) { animation-delay: 0.40s; }
+.slide.active .feature-card:nth-child(3) { animation-delay: 0.45s; }
+.slide.active .feature-card:nth-child(4) { animation-delay: 0.50s; }
+.slide.active .feature-card:nth-child(5) { animation-delay: 0.55s; }
+.slide.active .feature-card:nth-child(6) { animation-delay: 0.60s; }
+
+@keyframes cardPop {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* Two Column Animation */
+.slide.active .two-columns > * {
+    opacity: 0;
+    animation: fadeUp 0.5s ease forwards;
+}
+
+.slide.active .two-columns > *:first-child {
+    animation-delay: 0.25s;
+}
+
+.slide.active .two-columns > *:last-child {
+    animation-delay: 0.35s;
+}
+
+/* Pulse Animation for Active Nav */
+.nav-section-btn.active {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { 
+        box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4); 
+    }
+    50% { 
+        box-shadow: 0 0 15px 0 rgba(102, 126, 234, 0.3); 
+    }
+}
+
+/* Hover Animations */
+.feature-card {
+    transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+}
+
+.details-link {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Progress Fill Glow */
+.progress-fill::after {
+    animation: glowPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+    0%, 100% { 
+        box-shadow: 0 0 10px var(--gradient-1);
+        opacity: 1;
+    }
+    50% { 
+        box-shadow: 0 0 25px var(--gradient-1);
+        opacity: 0.8;
+    }
+}
+
+/* Orb Movement */
+.orb {
+    transition: opacity 0.5s ease;
+}
+
+/* Button Press Effect */
+.nav-btn:active:not(:disabled) {
+    transform: scale(0.95);
+}
+
+/* Dot Active Transition */
+.nav-dot {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}

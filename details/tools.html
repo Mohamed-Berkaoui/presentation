@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe Coding Tools</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #09090b; --bg-card: #18181b; --bg-accent: #27272a; --text-primary: #fafafa; --text-secondary: #a1a1aa; --accent: #6366f1; --success: #22c55e; --warning: #f59e0b; }
+        body { font-family: 'Inter', sans-serif; background: var(--bg-primary); color: var(--text-primary); line-height: 1.7; }
+        .nav-header { position: sticky; top: 0; background: rgba(9, 9, 11, 0.9); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255,255,255,0.06); padding: 0.75rem 1.5rem; z-index: 100; display: flex; align-items: center; gap: 1rem; overflow-x: auto; }
+        .nav-header a { color: var(--text-secondary); text-decoration: none; font-size: 0.8rem; font-weight: 500; padding: 0.4rem 0.75rem; border-radius: 0.5rem; white-space: nowrap; transition: all 0.2s; }
+        .nav-header a:hover { color: var(--text-primary); background: var(--bg-accent); }
+        .nav-header a.active { color: white; background: var(--accent); }
+        .nav-header a.home { background: var(--bg-accent); color: var(--text-primary); }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+        h1 { font-size: 2rem; font-weight: 800; margin-bottom: 0.5rem; background: linear-gradient(135deg, #6366f1, #a855f7); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .subtitle { color: var(--text-secondary); font-size: 1rem; margin-bottom: 2rem; }
+        h2 { font-size: 1.35rem; font-weight: 700; margin: 2rem 0 0.75rem; color: var(--text-primary); }
+        h3 { font-size: 1rem; font-weight: 600; margin: 1.5rem 0 0.5rem; color: var(--accent); }
+        p { color: var(--text-secondary); margin-bottom: 1rem; font-size: 0.95rem; }
+        ul, ol { margin: 0.75rem 0 1rem 1.5rem; color: var(--text-secondary); }
+        li { margin-bottom: 0.4rem; font-size: 0.92rem; }
+        strong { color: var(--text-primary); }
+        .box { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-left: 3px solid var(--accent); padding: 1rem 1.25rem; margin: 1rem 0; border-radius: 0.5rem; font-size: 0.9rem; }
+        .box.success { border-left-color: var(--success); }
+        .box.warning { border-left-color: var(--warning); }
+        .divider { height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); margin: 2rem 0; }
+        .page-nav { display: flex; justify-content: space-between; gap: 1rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.06); }
+        .page-nav a { display: flex; flex-direction: column; padding: 1rem; background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); border-radius: 0.5rem; text-decoration: none; transition: all 0.2s; flex: 1; }
+        .page-nav a:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .page-nav a .label { font-size: 0.75rem; color: var(--text-secondary); margin-bottom: 0.25rem; }
+        .page-nav a .title { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+        .page-nav a.next { text-align: right; }
+        .tool-card { background: var(--bg-card); border: 1px solid rgba(255,255,255,0.06); padding: 1.25rem; margin: 1rem 0; border-radius: 0.75rem; }
+        .tool-card h3 { margin-top: 0; display: flex; align-items: center; gap: 0.5rem; }
+        .tool-card .tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
+        .tool-card .tag { font-size: 0.75rem; padding: 0.25rem 0.5rem; background: var(--bg-accent); border-radius: 0.25rem; color: var(--text-secondary); }
+    </style>
+</head>
+<body>
+    <nav class="nav-header">
+        <a href="../index.html" class="home">← Slides</a>
+        <a href="intro.html">Intro</a>
+        <a href="idea-to-product.html">Ideas</a>
+        <a href="prompting.html">Prompting</a>
+        <a href="pages.html">Pages</a>
+        <a href="users.html">Users</a>
+        <a href="features.html">Features</a>
+        <a href="iteration.html">Iteration</a>
+        <a href="tools.html" class="active">Tools</a>
+        <a href="tech-requirements.html">Tech</a>
+        <a href="launch.html">Launch</a>
+    </nav>
+    
+    <div class="container">
+        <h1>🛠️ Vibe Coding Tools</h1>
+        <p class="subtitle">Choose the right tool for your project</p>
+        
+        <div class="divider"></div>
+        
+        <h2>Full-Stack App Builders</h2>
+        
+        <div class="tool-card">
+            <h3>💜 Lovable (formerly GPT Engineer)</h3>
+            <p>AI-powered platform that turns prompts into complete, deployed web applications.</p>
+            <ul>
+                <li><strong>Best for:</strong> Complete apps, beginners, rapid prototyping</li>
+                <li><strong>Features:</strong> Full-stack, built-in database, instant deploy</li>
+                <li><strong>Skill level:</strong> Beginner-friendly</li>
+            </ul>
+            <div class="tags">
+                <span class="tag">Web Apps</span>
+                <span class="tag">No-code</span>
+                <span class="tag">Deploy Included</span>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <h3>⚡ Bolt.new</h3>
+            <p>Browser-based AI development environment for instant full-stack apps.</p>
+            <ul>
+                <li><strong>Best for:</strong> Quick prototypes, web apps</li>
+                <li><strong>Features:</strong> Instant preview, multiple frameworks</li>
+                <li><strong>Skill level:</strong> Beginner to Intermediate</li>
+            </ul>
+            <div class="tags">
+                <span class="tag">Browser-based</span>
+                <span class="tag">React/Vue/Svelte</span>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <h3>🔄 Replit</h3>
+            <p>Online IDE with AI assistant for coding and deployment.</p>
+            <ul>
+                <li><strong>Best for:</strong> Learning, collaboration, multiple languages</li>
+                <li><strong>Features:</strong> Online IDE, AI assistant, instant hosting</li>
+                <li><strong>Skill level:</strong> Beginner to Advanced</li>
+            </ul>
+            <div class="tags">
+                <span class="tag">Multi-language</span>
+                <span class="tag">Collaboration</span>
+            </div>
+        </div>
+        
+        <h2>AI Code Assistants</h2>
+        
+        <div class="tool-card">
+            <h3>🤖 ChatGPT</h3>
+            <p>Versatile AI for code generation, explanations, and debugging.</p>
+            <ul>
+                <li><strong>Best for:</strong> Learning, code snippets, explanations</li>
+                <li><strong>Features:</strong> Conversational, multi-purpose</li>
+                <li><strong>Skill level:</strong> All levels</li>
+            </ul>
+            <div class="tags">
+                <span class="tag">General Purpose</span>
+                <span class="tag">Learning</span>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <h3>🧑‍✈️ GitHub Copilot</h3>
+            <p>AI pair programmer that works inside your code editor.</p>
+            <ul>
+                <li><strong>Best for:</strong> Developers, in-editor assistance</li>
+                <li><strong>Features:</strong> Autocomplete, inline suggestions</li>
+                <li><strong>Skill level:</strong> Intermediate to Advanced</li>
+            </ul>
+            <div class="tags">
+                <span class="tag">VS Code</span>
+                <span class="tag">Real-time</span>
+            </div>
+        </div>
+        
+        <div class="tool-card">
+            <h3>📝 Cursor</h3>
+            <p>AI-first code editor with deep codebase understanding.</p>
+            <ul>
+                <li><strong>Best for:</strong> Developers, complex projects</li>
+                <li><strong>Features:</strong> Context-aware, code search, chat</li>
+                <li><strong>Skill level:</strong> Intermediate to Advanced</li>
+            </ul>
+            <div class="tags">
+                <span class="tag">Editor</span>
+                <span class="tag">Context-aware</span>
+            </div>
+        </div>
+        
+        <h2>Visual Builders</h2>
+        
+        <div class="tool-card">
+            <h3>🎨 Framer</h3>
+            <p>Design tool with AI features and publishing capabilities.</p>
+            <ul>
+                <li><strong>Best for:</strong> Designers, marketing sites</li>
+                <li><strong>Features:</strong> Visual design, animations, CMS</li>
+            </ul>
+            <div class="tags">
+                <span class="tag">Visual</span>
+                <span class="tag">Design-first</span>
+            </div>
+        </div>
+        
+        <h2>Tool Selection Guide</h2>
+        
+        <div class="box success">
+            <strong>Complete Beginner?</strong><br>
+            Start with Lovable or Bolt.new → Full apps without code knowledge
+        </div>
+        
+        <div class="box">
+            <strong>Want to Learn Coding?</strong><br>
+            Use ChatGPT + Replit → Understand what's being generated
+        </div>
+        
+        <div class="box">
+            <strong>Already a Developer?</strong><br>
+            Try Cursor or Copilot → Boost productivity 10x
+        </div>
+        
+        <div class="page-nav">
+            <a href="iteration.html">
+                <span class="label">← Previous</span>
+                <span class="title">Iteration</span>
+            </a>
+            <a href="tech-requirements.html" class="next">
+                <span class="label">Next →</span>
+                <span class="title">Technical Requirements</span>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
